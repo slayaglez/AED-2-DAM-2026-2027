@@ -7,11 +7,14 @@ import jakarta.persistence.*;
 public class TareaEntityOrm {
 
     @Id
+    @Column(name = "id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private final Long idTarea;
+    private Long idTarea;
 
-    @Column(nullable = false, length = 100)
-    private final String nombreTarea;
+    @Column(name = "titulo", nullable = false, length = 100)
+    private String nombreTarea;
+
+    public TareaEntityOrm() {}
 
     public TareaEntityOrm(Long idTarea, String nombreTarea) {
         this.idTarea = idTarea;
