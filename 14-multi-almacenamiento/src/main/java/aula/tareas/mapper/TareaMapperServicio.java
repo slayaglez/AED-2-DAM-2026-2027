@@ -7,7 +7,7 @@ public final class TareaMapperServicio {
     private TareaMapperServicio() {}
 
     public static Tarea toDomain(TareaRequest request) {
-        return new Tarea(request.id(), request.titulo());
+        return new Tarea(null, request.titulo());
     }
 
     public static Tarea toDomain(long id, TareaRequest request) {

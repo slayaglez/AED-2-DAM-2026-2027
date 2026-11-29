@@ -34,7 +34,7 @@ public abstract class AbstractTareaService implements ITareaService {
 
     public Optional<Tarea> actualizar(long id, TareaRequest request) {
         if (id <= 0) return Optional.empty();
-        return repository.update(TareaMapperServicio.toDomain(request));
+        return repository.update(TareaMapperServicio.toDomain(id, request));
     }
 
 

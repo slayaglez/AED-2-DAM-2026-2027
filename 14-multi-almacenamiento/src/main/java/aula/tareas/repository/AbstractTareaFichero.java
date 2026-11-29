@@ -24,9 +24,16 @@ abstract class AbstractTareaFichero implements ITareaRepository {
 
     public synchronized Tarea create(Tarea tarea) {
         List<Tarea> tareas = readAll();
-        tareas.add(tarea);
+        long id = 1;
+        for (Tarea t : tareas) {
+            if (t.identificador() >= id) {
+                id = t.identificador() + 1;
+            }
+        }
+        Tarea nueva = new Tarea(id, tarea.nombre());
+        tareas.add(nueva);
         writeAll(tareas);
-        return tarea;
+        return nueva;
     }
 
     public synchronized Optional<Tarea> update(Tarea tarea) {

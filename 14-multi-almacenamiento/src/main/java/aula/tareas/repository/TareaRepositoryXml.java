@@ -62,6 +62,9 @@ public class TareaRepositoryXml extends AbstractTareaFichero {
             throw new RuntimeException(e);
         }
         DocumentoXml data = mapper.readValue(path.toFile(), DocumentoXml.class);
+        if (data.tareas == null) {
+            return new ArrayList<>();
+        }
         List<Tarea> tareas = data.tareas.stream().map(TareaMapperXml::toDomain).toList();
         return new ArrayList<>(tareas);
     }

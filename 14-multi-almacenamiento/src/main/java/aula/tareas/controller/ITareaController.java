@@ -35,18 +35,18 @@ public interface ITareaController {
 
     @Operation(summary = "Actualiza una tarea")
     @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "La tarea se actualizó con éxito"),
+            @ApiResponse(responseCode = "200", description = "La tarea se actualizó con éxito"),
             @ApiResponse(responseCode = "400", description = "El cuerpo de la petición no es válido"),
-            @ApiResponse(responseCode = "404", description = "Ya existe una tarea con ese código")
+            @ApiResponse(responseCode = "404", description = "La tarea no se encontró")
     })
     public ResponseEntity<TareaResponse> actualizar(long id, TareaRequest request);
 
 
     @Operation(summary = "Eliminar una tarea")
     @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "La tarea se creó con éxito"),
+            @ApiResponse(responseCode = "204", description = "La tarea se eliminó con éxito"),
             @ApiResponse(responseCode = "400", description = "El cuerpo de la petición no es válido"),
-            @ApiResponse(responseCode = "404", description = "Ya existe una pelicula con ese código")
+            @ApiResponse(responseCode = "404", description = "La tarea no se encontró")
     })
     public ResponseEntity<Void> eliminar(long id);
 

@@ -10,7 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.net.URI;
 import java.util.List;
-import java.util.NoSuchElementException;
 
 public abstract class AbstractTareaController implements ITareaController{
 
@@ -43,13 +42,13 @@ public abstract class AbstractTareaController implements ITareaController{
     public ResponseEntity<TareaResponse> actualizar(@PathVariable long id, @Valid @RequestBody TareaRequest request) {
         return servicio.actualizar(id, request)
                 .map(tarea -> ResponseEntity.ok(TareaMapperApi.toResponse(tarea)))
-                .orElseThrow(() -> new NoSuchElementException("Tarea " + id + " no encontrada"));
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable long id) {
         if (!servicio.eliminar(id)) {
-            throw new NoSuchElementException("Tarea " + id + " no encontrada");
+            return ResponseEntity.notFound().build();
         }
         return ResponseEntity.noContent().build();
     }
