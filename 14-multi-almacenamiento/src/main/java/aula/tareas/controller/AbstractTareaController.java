@@ -20,7 +20,7 @@ public abstract class AbstractTareaController implements ITareaController{
     }
 
     @GetMapping
-    public List<TareaResponse> listar() {
+    public List<TareaResponse> listar()  {
         return servicio.listar().stream().map(TareaMapperApi::toResponse).toList();
     }
 
