@@ -1,37 +1,46 @@
 package ies.puesto.juegos.repository;
 
+import ies.puesto.juegos.mapper.JuegoDominioMapper;
+import ies.puesto.juegos.mapper.JuegoEntityMapper;
+import ies.puesto.juegos.mapper.JuegoRowMapper;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.NuevoJuego;
 import ies.puesto.juegos.model.ResumenCategoria;
+import ies.puesto.juegos.repository.entity.JuegoEntity;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository("juegoRepository")
 public class JuegoJdbcRepository implements JuegoRepository {
 
-    private String jdbcUrl;
+    private final JdbcTemplate jdbc;
 
-    public JuegoJdbcRepository(String jdbcUrl) {
-        this.jdbcUrl = jdbcUrl;
+    public JuegoJdbcRepository(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
     }
-
-    public JuegoJdbcRepository() {
-        this.jdbcUrl = "jdbc:sqlite:data/juegos.sqlite3";
-    }
-    
+        
     @Override
     public List<Juego> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "SELECT * FROM juegos ORDER BY nombre ASC";
+        return jdbc.query(query, JuegoRowMapper::mapRow).stream().map(JuegoEntityMapper::toDomain).toList();
     }
 
     @Override
     public Optional<Juego> buscarPorId(long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "SELECT * FROM juegos WHERE id = ?";
+        return jdbc.query(query, JuegoRowMapper::mapRow, id).stream().findFirst().map(JuegoEntityMapper::toDomain);
     }
 
     @Override
     public Juego crear(NuevoJuego juego) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String query = "INSERT INTO juegos (nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos) VALUES (?, ?, ?, ?, ?, ?) RETURNING id";
+        JuegoEntity fila = JuegoEntityMapper.toEntity(JuegoDominioMapper.aJuego(juego));
+        Long id = jdbc.queryForObject(query, Long.class, fila.nombreFila(), fila.categoriaFila(), fila.precioFila(), fila.minJugadoresFila(), fila.maxJugadoresFila(), fila.duracionFila());
+        return new Juego(id, fila.nombreFila(), fila.categoriaFila(), fila.precioFila(), fila.minJugadoresFila(), fila.maxJugadoresFila(), fila.duracionFila());
     }
 
     @Override
