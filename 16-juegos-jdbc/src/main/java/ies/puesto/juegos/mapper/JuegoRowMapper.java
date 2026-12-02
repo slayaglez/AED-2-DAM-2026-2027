@@ -4,12 +4,14 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import ies.puesto.juegos.repository.entity.JuegoEntity;
+import org.springframework.jdbc.core.RowMapper;
 
 
-public final class JuegoRowMapper  {
+public final class JuegoRowMapper implements RowMapper<JuegoEntity> {
     public JuegoRowMapper() {}
 
-    public static JuegoEntity mapRow(ResultSet rs, int numFila) {
+    @Override
+    public JuegoEntity mapRow(ResultSet rs, int rowNum) {
         try {
             return new JuegoEntity(rs.getLong("id"),
                     rs.getString("nombre"),
