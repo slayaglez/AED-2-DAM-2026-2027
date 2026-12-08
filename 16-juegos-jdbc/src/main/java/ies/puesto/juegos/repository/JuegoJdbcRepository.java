@@ -41,15 +41,15 @@ public class JuegoJdbcRepository implements JuegoRepository {
     public Juego crear(NuevoJuego juego) {
         String query = "INSERT INTO juegos (nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos) VALUES (?, ?, ?, ?, ?, ?) RETURNING id";
         JuegoEntity fila = JuegoEntityMapper.toEntity(JuegoDominioMapper.aJuego(juego));
-        Long id = jdbc.queryForObject(query, Long.class, fila.nombreFila(), fila.categoriaFila(), fila.precioFila(), fila.minJugadoresFila(), fila.maxJugadoresFila(), fila.duracionFila());
-        return new Juego(id, fila.nombreFila(), fila.categoriaFila(), fila.precioFila(), fila.minJugadoresFila(), fila.maxJugadoresFila(), fila.duracionFila());
+        Long id = jdbc.queryForObject(query, Long.class, fila.getNombreFila(), fila.getCategoriaFila(), fila.getPrecioFila(), fila.getMinJugadoresFila(), fila.getMaxJugadoresFila(), fila.getDuracionFila());
+        return new Juego(id, fila.getNombreFila(), fila.getCategoriaFila(), fila.getPrecioFila(), fila.getMinJugadoresFila(), fila.getMaxJugadoresFila(), fila.getDuracionFila());
     }
 
     @Override
     public boolean actualizar(Juego juego) {
         String query = "UPDATE juegos SET nombre = ?, categoria = ?, precio_centimos = ?, min_jugadores = ?, max_jugadores = ?, duracion_minutos = ? WHERE id = ?";
         JuegoEntity fila = JuegoEntityMapper.toEntity(juego);
-        int filas = jdbc.update(query, fila.nombreFila(), fila.categoriaFila(), fila.precioFila(), fila.minJugadoresFila(), fila.maxJugadoresFila(), fila.duracionFila(), fila.idFila());
+        int filas = jdbc.update(query, fila.getNombreFila(), fila.getCategoriaFila(), fila.getPrecioFila(), fila.getMinJugadoresFila(), fila.getMaxJugadoresFila(), fila.getDuracionFila(), fila.getIdFila());
         return filas == 1;
     }
 

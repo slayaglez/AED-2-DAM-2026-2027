@@ -25,6 +25,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
@@ -53,9 +54,11 @@ public class JuegoJdbcController {
     @GetMapping("/{id}")
     @Operation(summary = "Obtener un juego por su ID")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "El juego se obtuvo con éxito"),
+            @ApiResponse(responseCode = "200", description = "El juego se obtuvo con éxito",
+                    content = @Content(schema = @Schema(implementation = JuegoResponse.class))),
             @ApiResponse(responseCode = "400", description = "El ID no es valido"),
-            @ApiResponse(responseCode = "404", description = "El juego no se encontró")
+            @ApiResponse(responseCode = "404", description = "El juego no se encontró",
+                    content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     })
     public ResponseEntity<?> buscarPorId(@PathVariable @Positive long id) {
         Optional<Juego> juego = servicio.buscarPorId(id);
@@ -74,16 +77,21 @@ public class JuegoJdbcController {
     public ResponseEntity<JuegoResponse> crear(@Valid @RequestBody JuegoRequest request) {
         comprobarJugadores(request);
         Juego creado = servicio.crear(JuegoApiMapper.toDomain(request));
-        URI location = URI.create("/api/v1/juegos/" + creado.getIdentificador());
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(creado.getIdentificador())
+                .toUri();
         return ResponseEntity.created(location).body(JuegoApiMapper.toApi(creado));
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar un juego por su ID")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "El juego se actualizó con éxito"),
+            @ApiResponse(responseCode = "200", description = "El juego se actualizó con éxito",
+                    content = @Content(schema = @Schema(implementation = JuegoResponse.class))),
             @ApiResponse(responseCode = "400", description = "El ID o el cuerpo no son validos"),
-            @ApiResponse(responseCode = "404", description = "El juego no se encontró")
+            @ApiResponse(responseCode = "404", description = "El juego no se encontró",
+                    content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     })
     public ResponseEntity<?> actualizar(@PathVariable @Positive long id, @Valid @RequestBody JuegoRequest request) {
         comprobarJugadores(request);

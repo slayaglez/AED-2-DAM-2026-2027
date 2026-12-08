@@ -6,6 +6,8 @@ import ies.puesto.juegos.model.NuevoJuego;
 
 
 public final class JuegoDominioMapper {
+    private JuegoDominioMapper() {}
+
     public static NuevoJuego aNuevoJuego(DatosJuego datos) {
         return new NuevoJuego(datos.nombreSolicitado(),
                 datos.categoriaSolicitada(),
