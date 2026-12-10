@@ -48,6 +48,14 @@ public class JuegoEntityOrm {
         this.duracionFila = duracionFila;
     }
 
+    public JuegoEntityOrm(long id) {
+        this.idFila = id;
+    }
+
+    public void setIdFila(Long idFila) {
+        this.idFila = idFila;
+    }
+
     public long getIdFila() {
         return idFila;
     }
